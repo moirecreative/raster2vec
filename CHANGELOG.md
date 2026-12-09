@@ -18,6 +18,7 @@ Windows. Mac: untested beta. Mac support below is in place but hasn't been tried
 - Side tabs with icons: one section of controls at a time, with Generate and the preview always in view. **All presets** is now the **Presets** side tab.
 - An About box, from the **i** at the top right, with the logo, version, copyright, website and contact.
 - A free licence for public release, in `LICENSE`: free for any use including commercial work, free to change and share, not for sale. The About box gives a one-line summary and shows the full text, and the installers and the ZXP now ship `LICENSE`.
+- A **Styles** section in the README: a picture of each look with what it does, the preset to pick and the settings to try. The pictures are in `docs/images`.
 - `docs/exchange_listing.md`, a draft Adobe Exchange listing with the privacy statement and the steps to publish, and `docs/uxp_migration.md`, notes on moving to UXP later.
 
 ### Changed

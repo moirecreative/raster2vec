@@ -4,7 +4,221 @@ An Adobe Illustrator panel that turns a raster image into vector patterns: halft
 
 Free from [moiré creative studio](https://moirecreative.studio), for any work including commercial work. See [License](#license).
 
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/images/source.jpg" width="300" alt="A painting of a seated woman beside a wooden wheel."><br><sub><b>The picture you start with</b></sub></td>
+<td align="center" valign="top"><img src="docs/images/engraving_waves.jpg" width="300" alt="The same painting drawn in navy wavy lines that thicken in the dark areas."><br><sub><b>What you get</b>: Engraving waves, every line an editable path</sub></td>
+<td align="center" valign="top"><img src="docs/images/panel.jpg" width="170" alt="The Raster2Vec panel with the Engraving waves preset selected."><br><sub><b>The panel</b></sub></td>
+</tr>
+</table>
+
 For an illustrated tour of what it can do, open [docs/raster2vec.html](docs/raster2vec.html), a single file that works offline. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+
+## Styles
+
+Three tabs, 32 built-in presets, and your own shapes, guides, emoji or text on top. Every result is ordinary vector paths you can edit, recolour and scale. All pictures below were made from the same painting: Caravaggio's *Saint Catherine of Alexandria* (public domain).
+
+### Spots: halftones
+
+Shapes on a grid, bigger where the picture is darker.
+
+<table>
+<tr>
+<td width="250" valign="top"><img src="docs/images/halftone_dots.jpg" width="240" alt="The painting as a black dot halftone on a 45 degree grid."></td>
+<td valign="top">
+<h4>Newspaper dots</h4>
+<p>The classic halftone. Round black dots on a square grid turned 45°, bigger in the shadows and shrinking to nothing in the highlights. From a distance the dots blend back into the picture, like a printed newspaper photo.</p>
+<p><sub><b>Preset:</b> Newspaper dots. <b>Try:</b> Size (Size and spacing side tab) for coarser or finer dots, Grid angle (More side tab), or a diamond or square shape. <b>Good for:</b> print, screen printing, pop-art posters.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/cmyk_halftone.jpg" width="240" alt="The painting as overlapping cyan, magenta, yellow and black dot screens."></td>
+<td valign="top">
+<h4>CMYK halftone</h4>
+<p>Four dot screens, one per printing ink (cyan, magenta, yellow and black), each at its traditional print angle. Where they overlap they mix back into the full-colour picture, with the rosette pattern of real offset printing.</p>
+<p><sub><b>Preset:</b> CMYK halftone, or Colour set to CMYK halftone on any Spots look. <b>Good for:</b> print-style colour artwork, risograph and screen-print separations.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/coloured_dots.jpg" width="240" alt="The painting as round dots in the image's own colours on a hex grid."></td>
+<td valign="top">
+<h4>Coloured dots</h4>
+<p>Round dots on a hex grid, each one filled with the picture's own colour at that spot. Dot size still follows the tone, so the dark areas read as big dots and the light ones fade out.</p>
+<p><sub><b>Preset:</b> Coloured dots. <b>Try:</b> Colour set to <b>Two inks by tone</b> for a duotone, or your own shape instead of a circle.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/stipple.jpg" width="240" alt="The painting as thousands of tiny random black dots."></td>
+<td valign="top">
+<h4>Stipple</h4>
+<p>Thousands of small dots placed at random instead of on a grid. More dots gather where the picture is dark, like a hand-stippled pen drawing, with no visible grid lines.</p>
+<p><sub><b>Preset:</b> Stipple, or Placement set to <b>Random (stipple)</b>. <b>Good for:</b> pen plotters, laser engraving and illustration.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/halftone_stars.jpg" width="240" alt="The painting as small blue-violet stars on an alternating grid."></td>
+<td valign="top">
+<h4>Halftone stars</h4>
+<p>Any shape can be the halftone dot. Here it is the built-in star, on an alternating grid, in one ink. Select your own shape with the image and it is used instead: a logo, a heart, a letter.</p>
+<p><sub><b>Preset:</b> Halftone stars. Built-in shapes: circle, square, diamond, star, hexagon, triangle and line. <b>Try:</b> Rotation in the Pattern side tab, or <b>Rotate by tone</b> in More.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/moire_dots.jpg" width="240" alt="The painting as two slightly rotated dot grids that form a checked interference pattern."></td>
+<td valign="top">
+<h4>moiré dots</h4>
+<p>A second dot screen laid over the first, turned a few degrees. Where the two grids meet they make the shimmering interference pattern called moiré, over the picture.</p>
+<p><sub><b>Preset:</b> moiré dots. <b>Try:</b> a smaller moiré angle (More side tab) for wide, slow bands, or a larger one for a tight checker.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/inverted_stars.jpg" width="240" alt="White stars over a dark violet background, brightest where the painting is light."></td>
+<td valign="top">
+<h4>Inverted, with a background</h4>
+<p>Any look can be inverted, so shapes grow in the light areas instead of the dark ones. Add a background colour behind them and white shapes read like a negative or a night sky.</p>
+<p><sub><b>Where:</b> Image side tab, Invert; Output side tab, Add a background and Clip to the image's edge.</sub></p>
+</td>
+</tr>
+</table>
+
+### Lines: engraving
+
+Lines that get thicker where the picture is dark.
+
+<table>
+<tr>
+<td width="250" valign="top"><img src="docs/images/engraving_waves.jpg" width="240" alt="The painting drawn in navy wavy lines that thicken in the dark areas."></td>
+<td valign="top">
+<h4>Engraving waves</h4>
+<p>Parallel wavy lines that swell where the picture is dark and thin out in the light, like a banknote or an old copperplate engraving. Every line is a single editable path.</p>
+<p><sub><b>Preset:</b> Engraving waves. Also <b>Banknote engraving</b> (finer, tighter waves), <b>Woodcut</b> (few, heavy straight lines) and <b>Vertical lines</b>. <b>Good for:</b> labels, packaging, laser engraving.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/own_guides.jpg" width="240" alt="The painting in wavy navy lines. Thin lines continue past the image's edges at top and bottom."></td>
+<td valign="top">
+<h4>Your own guides</h4>
+<p>Draw two or more guide paths, or select a Blend, along with the image. The lines follow your curves from one guide to the next, so you decide the flow of the whole piece. Lines can run past the image's edges.</p>
+<p><sub><b>How:</b> select the image and your guides, then Generate on the Lines tab. <b>Save as…</b> stores the guides in a preset so you can reuse the same flow on other pictures.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/spiral.jpg" width="240" alt="The painting as a single black spiral that swells in the dark areas."></td>
+<td valign="top">
+<h4>Spiral portrait</h4>
+<p>One continuous line that spirals out from the centre, swelling in the shadows. It is a single path from start to finish.</p>
+<p><sub><b>Preset:</b> Spiral portrait. Also <b>Concentric rings</b>, with separate circles. <b>Good for:</b> pen plotters and laser cutting, where one continuous line draws fastest.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/trippy_radial.jpg" width="240" alt="The painting as concentric zig-zag rings around a small empty centre."></td>
+<td valign="top">
+<h4>Trippy radial</h4>
+<p>Zig-zag rings around a centre, thickening in the darks. The teeth make a vibrating, psychedelic pattern that still holds the portrait.</p>
+<p><sub><b>Preset:</b> Trippy radial. <b>Try:</b> Teeth, Amplitude and Centre hole in the Pattern side tab.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/cross_hatch.jpg" width="240" alt="The painting in navy horizontal lines, crossed by a second direction in the shadows."></td>
+<td valign="top">
+<h4>Cross-hatch</h4>
+<p>Horizontal lines everywhere, plus a second set at an angle only in the darkest areas, the way an artist cross-hatches shadows by hand.</p>
+<p><sub><b>Preset:</b> Cross-hatch. <b>Try:</b> <b>Hatch from</b> in the Pattern side tab, which sets how dark an area must be before the second direction appears.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/stepped_lines.jpg" width="240" alt="The painting in horizontal black lines whose thickness changes in abrupt steps."></td>
+<td valign="top">
+<h4>Stepped lines</h4>
+<p>Straight lines whose thickness jumps in hard steps instead of changing smoothly, with square ends. It gives a blocky, graphic, almost digital look.</p>
+<p><sub><b>Preset:</b> Stepped lines. Low Accuracy and no Smoothing (Pattern side tab) make the steps; raise them for smooth lines.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/moire_lines.jpg" width="240" alt="The painting in horizontal lines with broad vertical interference bands."></td>
+<td valign="top">
+<h4>moiré lines</h4>
+<p>Two sets of lines a few degrees apart. Where they cross they make broad moiré bands that ripple across the picture.</p>
+<p><sub><b>Preset:</b> moiré lines. <b>Try:</b> a smaller moiré angle (Pattern side tab) for wider bands.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/follow_image.jpg" width="240" alt="Flowing navy lines that curve around the figure like contour lines, leaving the painting abstract."></td>
+<td valign="top">
+<h4>Follow the image</h4>
+<p>Lines that bend around the shapes in the picture, like contour lines on a map. The result is more abstract than a likeness: a flowing, organic texture.</p>
+<p><sub><b>Preset:</b> Follow the image. No guides needed. A little blur on the image (Image side tab) gives longer, calmer lines.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/flower_of_life.jpg" width="240" alt="The painting as a lattice of gold star petals on a dark red background."></td>
+<td valign="top">
+<h4>Flower of life</h4>
+<p>A honeycomb of six-petalled flowers, gold on deep red. Each petal thickens where the picture is bright, so the figure appears through the lattice.</p>
+<p><sub><b>Preset:</b> Flower of life. <b>Size</b> makes every flower bigger or smaller and <b>Spacing</b> sets the distance between them; a note gives the result, such as "7 flowers across, each about 71 pt".</sub></p>
+</td>
+</tr>
+</table>
+
+### Letters and shapes
+
+<table>
+<tr>
+<td width="310" valign="top"><img src="docs/images/moire_studio_letters.jpg" width="300" alt="The word moiré drawn in nested black lines that follow each letter's outline."></td>
+<td valign="top">
+<h4>moiré studio</h4>
+<p>Select live text, outlined letters or any filled shape: no image needed. The stripes run parallel to the outline, straight off the flat ends of each stroke, and each letter comes out as its own compound path.</p>
+<p><sub><b>Preset:</b> moiré studio, the panel's default. <b>Lines per stroke</b> sets how many lines cross a stroke and <b>Line weight</b> how much of it is ink. Live text stays editable on the source layer.</sub></p>
+</td>
+</tr>
+</table>
+
+### Mosaic: one shape per cell
+
+Each grid cell gets one variant from your ramp, chosen by brightness: your own shapes, built-in tiles, emoji or letters.
+
+<table>
+<tr>
+<td width="250" valign="top"><img src="docs/images/emoji_mosaic.jpg" width="240" alt="The painting built from rows of emoji: eggplants in the shadows, goats in the light."></td>
+<td valign="top">
+<h4>Emoji mosaic</h4>
+<p>One emoji per cell, chosen by brightness: here eggplants in the shadows, mushrooms and peaches in the midtones, pizza and goats in the light. Each emoji is real vector art read from the font, not a picture.</p>
+<p><sub><b>Preset:</b> Emoji mosaic. Type your emoji lightest first, or choose <b>By darkness (measured)</b> to sort them. This picture uses the bundled Twemoji font (CC BY 4.0, credit it if you publish); on Windows the panel uses Segoe UI Emoji.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/hex_colour.jpg" width="240" alt="The painting as colour hexagons."></td>
+<td valign="top">
+<h4>Hex colour</h4>
+<p>Hexagons filling the picture, each in the picture's own colour at that spot, like a tiled floor.</p>
+<p><sub><b>Preset:</b> Hex colour. Also <b>Hex mosaic</b> in one ink and <b>Brick pattern</b>.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/colour_pixels.jpg" width="240" alt="The painting as colour squares, like large pixels."></td>
+<td valign="top">
+<h4>Colour pixels</h4>
+<p>Square cells in the picture's colours: a vector pixel-art version that stays sharp at any size.</p>
+<p><sub><b>Preset:</b> Colour pixels. Raise Size for bigger, fewer pixels.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/text_portrait.jpg" width="240" alt="The painting made of the repeated word moiré in black."></td>
+<td valign="top">
+<h4>Text portrait</h4>
+<p>Your text runs through the picture in reading order, line after line, with bigger letters where it is dark. A name, a quote or a whole paragraph becomes the portrait.</p>
+<p><sub><b>Preset:</b> Text portrait. Any installed font. Letters become outlines.</sub></p>
+</td>
+</tr>
+<tr>
+<td width="250" valign="top"><img src="docs/images/letter_shading.jpg" width="240" alt="The painting shaded with the characters period, colon, plus, asterisk, hash and at sign."></td>
+<td valign="top">
+<h4>Letter shading and ASCII art</h4>
+<p>Each cell gets a character from your list by brightness, light to dark: here <code>.:+*#@</code>. It is ASCII art, but as clean vector outlines.</p>
+<p><sub><b>Presets:</b> Letter shading, ASCII art (a longer list in Courier) and Dithered letters.</sub></p>
+</td>
+</tr>
+</table>
 
 ## Install (development)
 
@@ -92,7 +306,7 @@ Run `build\build.ps1` to make `build\raster2vec.zxp`. It holds only what the pan
 | `assets/` | The studio's logo and M icon, used by the panel's band and About box |
 | `fonts/` | The bundled emoji font and its licence |
 | `tests/`, `tools/` | Unit tests, renderer, Illustrator tests. Not shipped. |
-| `docs/` | The illustrated document, the Exchange listing draft and UXP notes. Not shipped. |
+| `docs/` | The illustrated document, the README pictures (`docs/images`), the Exchange listing draft and UXP notes. Not shipped. |
 | `ref/` | Reference images. Kept locally and ignored by git, as most aren't ours. |
 
 ## License
