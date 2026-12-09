@@ -1,0 +1,71 @@
+Raster2Vec Free Licence
+
+© 2026 moiré creative studio
+https://moirecreative.studio
+
+This licence covers Raster2Vec, the Adobe Illustrator panel, including its source
+code, documentation and images made by moiré creative studio ("the software").
+Parts made by others keep their own licences; see "Other people's work" below.
+
+1. You may use it for anything
+
+   You may use the software for any purpose, personal or commercial, for free.
+
+2. Your artwork is yours
+
+   Artwork you make with the software belongs entirely to you. You don't need to
+   credit Raster2Vec or moiré creative studio on it.
+
+3. You may change it and share it, free of charge
+
+   You may modify the software, and share copies of the software or of your
+   modified version with anyone, as long as you do it free of charge and follow
+   section 5.
+
+4. What you may not do
+
+   You may not:
+   - sell the software or a modified version of it;
+   - charge anyone for access to it, for example by putting it behind a paywall,
+     a subscription or a paid download;
+   - include it, or a modified version, in a product or bundle that is sold or
+     paid for.
+
+5. What every copy must keep
+
+   Every copy you share, modified or not, must:
+   - include this licence, unchanged;
+   - keep the copyright notice "© 2026 moiré creative studio";
+   - keep the visible "Created by moiré creative studio" credit and the link to
+     https://moirecreative.studio in the panel's About box.
+
+   In a modified version you may add your own name and notes, as long as you
+   don't remove the above or suggest that moiré creative studio made or approved
+   your changes.
+
+6. No warranty
+
+   The software is provided "as is", without warranty of any kind, express or
+   implied, including but not limited to warranties of merchantability, fitness
+   for a particular purpose and non-infringement. In no event shall the authors
+   or copyright holders be liable for any claim, damages or other liability,
+   whether in an action of contract, tort or otherwise, arising from, out of or
+   in connection with the software or the use of or other dealings in the
+   software.
+
+7. Other people's work
+
+   - fonts/Twemoji.Mozilla.ttf is Twemoji by Twitter, Inc. and other contributors,
+     licensed under CC BY 4.0. See fonts/README.md and fonts/LICENSE.md. Artwork
+     made with Twemoji needs a credit if you publish it.
+   - js/lib/CSInterface.js is Adobe's, under its own licence, shown in that file.
+
+   This licence doesn't change the terms of those parts.
+
+8. Ending the licence
+
+   If you break these terms, your permission under this licence ends. It starts
+   again if you fix the problem within 30 days of learning about it.
+
+Questions or permission for anything not covered here:
+moirecreativestudio26@gmail.com

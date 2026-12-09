@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ExtensionManifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   ExtensionBundleId="studio.moirecreative.raster2vec.bundle"
+                   ExtensionBundleName="Raster2Vec"
+                   ExtensionBundleVersion="1.0.0" Version="7.0">
+  <ExtensionList>
+    <Extension Id="studio.moirecreative.raster2vec" Version="1.0.0"/>
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <!-- Illustrator 2024 (28.x) first, loads on 29.x/30.x too (RequiredRuntime is a minimum). -->
+      <Host Name="ILST" Version="[28.0,99.9]"/>
+    </HostList>
+    <LocaleList><Locale Code="All"/></LocaleList>
+    <RequiredRuntimeList>
+      <!-- ILST 28.5 ships CEP 11.5.3 (CSXS.11). CSXS 11.0 minimum also loads on CEP 12 hosts (29.x+). -->
+      <RequiredRuntime Name="CSXS" Version="11.0"/>
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="studio.moirecreative.raster2vec">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <ScriptPath>./jsx/host.jsx</ScriptPath>
+        </Resources>
+        <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Raster2Vec</Menu>
+          <Geometry><Size><Height>720</Height><Width>340</Width></Size>
+                    <MinSize><Height>480</Height><Width>300</Width></MinSize></Geometry>
+          <Icons>
+            <Resource Icon="./icons/icon.png" Type="Normal"/>
+            <Resource Icon="./icons/icon_rollover.png" Type="Rollover"/>
+            <Resource Icon="./icons/icon_dark.png" Type="Dark"/>
+            <Resource Icon="./icons/icon_dark_rollover.png" Type="DarkRollover"/>
+          </Icons>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

@@ -1,0 +1,3 @@
+# A Mac shell can't run a script with Windows line endings, whatever system checked it out.
+*.sh text eol=lf
+*.ttf binary

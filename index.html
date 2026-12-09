@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raster2Vec</title>
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+<header class="brand">
+  <span class="brand-mark"><img src="assets/moire_m.svg" alt="" width="30" height="23"></span>
+  <span class="brand-name">Raster2Vec</span>
+  <span class="brand-version" data-version></span>
+  <button id="aboutBtn" class="brand-about" type="button" aria-label="About Raster2Vec" title="About Raster2Vec">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7.25" y="7" width="1.5" height="4.6" fill="currentColor"/><rect x="7.25" y="4.4" width="1.5" height="1.6" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<dialog id="about" class="about" aria-labelledby="aboutTitle">
+  <div class="about-logo"><img src="assets/moire_logo.png" alt="moiré creative studio" width="320" height="146"></div>
+  <div class="about-body">
+    <h2 id="aboutTitle">Raster2Vec <small data-version></small></h2>
+    <p>Created by moiré creative studio</p>
+    <p class="about-dim">&copy; 2026 moiré creative studio</p>
+    <dl>
+      <dt>Website</dt>
+      <dd><a data-external href="http://moirecreative.studio/">moirecreative.studio</a></dd>
+      <dt>Contact</dt>
+      <dd><a data-external href="mailto:moirecreativestudio26@gmail.com">moirecreativestudio26@gmail.com</a></dd>
+    </dl>
+    <p class="about-licence">Free to use, change and share, including for commercial work. Not for sale. <button id="licenceBtn" class="about-link" type="button" aria-expanded="false" aria-controls="licenceText">Licence</button></p>
+    <pre id="licenceText" class="about-licence-text" tabindex="0" hidden></pre>
+    <p class="about-credit">Emoji font: Twemoji, CC BY 4.0</p>
+    <div class="about-actions"><button id="aboutClose" type="button" autofocus>Close</button></div>
+  </div>
+</dialog>
+
+<div class="tabs" role="tablist">
+  <button role="tab" data-t="spots">Spots</button>
+  <button role="tab" data-t="lines">Lines</button>
+  <button role="tab" data-t="mosaic">Mosaic</button>
+</div>
+
+<div class="presets">
+  <div class="row"><label for="presetSel">Preset</label><select id="presetSel"></select></div>
+  <div id="presetStrip" class="strip" aria-label="Presets for this tab"></div>
+</div>
+
+<div class="work">
+<nav class="rail" aria-label="Sections">
+  <button type="button" data-s="presets" title="Presets" aria-label="Presets"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg></button>
+  <button type="button" data-s="size" title="Size and spacing" aria-label="Size and spacing"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="7" r="2.5"/><circle cx="11.5" cy="7" r="2.5"/><path d="M1 13h14M1 11.5v3M15 11.5v3"/></svg></button>
+  <button type="button" data-s="module" title="Pattern" aria-label="Pattern"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4c2-2.2 4.5-2.2 6.5 0s4.5 2.2 6.5 0M1.5 8c2-2.2 4.5-2.2 6.5 0s4.5 2.2 6.5 0M1.5 12c2-2.2 4.5-2.2 6.5 0s4.5 2.2 6.5 0"/></svg></button>
+  <button type="button" data-s="image" title="Image" aria-label="Image"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11"/><circle cx="5.5" cy="6" r="1.2"/><path d="M1.5 12l4-3.5 3 2.5 2.5-2.5 3.5 3"/></svg></button>
+  <button type="button" data-s="colour" title="Colour" aria-label="Colour"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c2.5 3.3 4.5 5.5 4.5 8a4.5 4.5 0 0 1-9 0c0-2.5 2-4.7 4.5-8z"/></svg></button>
+  <button type="button" data-s="output" title="Output" aria-label="Output"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.5M5 4.5l3-3 3 3M2.5 8.5v6h11v-6"/></svg></button>
+  <button type="button" data-s="moduleAdv" title="More" aria-label="More"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h13M1.5 8h13M1.5 12h13"/><circle cx="5" cy="4" r="1.5"/><circle cx="11" cy="8" r="1.5"/><circle cx="6.5" cy="12" r="1.5"/></svg></button>
+</nav>
+<main id="scroll">
+  <div class="section-head">
+    <h2 id="sectionTitle" class="section-title"></h2>
+    <div id="summary" class="summary" role="status"></div>
+  </div>
+  <div id="help" class="help" hidden></div>
+  <div id="savedArt" class="saved" hidden>
+    <span id="savedArtInfo"></span>
+    <div class="row-btns">
+      <button id="savedPlace" type="button">Place on artboard</button>
+      <button id="savedClear" type="button">Stop using</button>
+    </div>
+  </div>
+  <div id="presetTools" hidden>
+    <div class="row-btns">
+      <button id="presetSave" type="button">Save as…</button>
+      <button id="presetDelete" type="button">Delete</button>
+      <button id="presetReset" type="button" title="Put this tab's settings back to their defaults">Reset</button>
+      <button id="presetExport" type="button" title="Save your own presets to a file you can share">Export…</button>
+      <button id="presetImport" type="button" title="Add presets from an exported file">Import…</button>
+    </div>
+    <div class="row" id="presetNameRow" hidden>
+      <label for="presetName">Name</label>
+      <div class="val name-val"><input id="presetName" type="text" maxlength="40"><button id="presetNameOk" type="button">OK</button></div>
+    </div>
+    <div id="presetGallery" class="gallery"></div>
+  </div>
+  <div id="ramp" class="ramp" hidden>
+    <div class="ramp-strip" id="rampStrip"></div>
+    <div class="row-btns"><button id="capture" type="button">Capture ramp</button><span id="rampInfo" class="hint"></span></div>
+  </div>
+  <div id="controls"></div>
+</main>
+</div>
+
+<footer>
+  <div id="card" class="card" hidden></div>
+  <details id="previewBox" class="preview" open>
+    <summary>Preview <span id="previewInfo" class="hint"></span></summary>
+    <div class="zoom-row">
+      <button id="zoomOut" type="button" aria-label="Zoom out">&minus;</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    </div>
+    <div class="canvas-wrap" id="previewWrap"><canvas id="preview" width="320" height="200"></canvas></div>
+  </details>
+  <div class="gen-row">
+    <button id="gen" class="gen" type="button" disabled>Generate</button>
+    <label class="chk"><input id="live" type="checkbox" checked> Live preview</label>
+    <button id="helpBtn" type="button" aria-pressed="false" title="Show help">?</button>
+  </div>
+  <div class="row-btns result-btns">
+    <button id="refresh" type="button" title="Read the image again">Reload image</button>
+    <button id="expand" type="button" disabled>Expand result</button>
+    <button id="restore" type="button" disabled>Restore source</button>
+  </div>
+  <progress id="progress" max="100" value="0" hidden></progress>
+  <div id="status" class="status" role="status"></div>
+</footer>
+
+<script src="js/lib/CSInterface.js"></script>
+<script src="js/engine/image.js"></script>
+<script src="js/engine/geom.js"></script>
+<script src="js/engine/lattice.js"></script>
+<script src="js/engine/linePresets.js"></script>
+<script src="js/engine/flowLines.js"></script>
+<script src="js/engine/patterns.js"></script>
+<script src="js/engine/outline.js"></script>
+<script src="js/engine/spots.js"></script>
+<script src="js/engine/lines.js"></script>
+<script src="js/engine/mosaic.js"></script>
+<script src="js/engine/svg.js"></script>
+<script src="js/engine/emojiFont.js"></script>
+<script src="js/engine/index.js"></script>
+<script src="js/panel/host.js"></script>
+<script src="js/panel/acquire.js"></script>
+<script src="js/panel/compute.js"></script>
+<script src="js/panel/settings.js"></script>
+<script src="js/panel/preview.js"></script>
+<script src="js/panel/commit.js"></script>
+<script src="js/panel/main.js"></script>
+</body>
+</html>

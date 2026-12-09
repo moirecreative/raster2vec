@@ -1,0 +1,9 @@
+build/tools/
+build/cert/
+build/stage/
+*.zxp
+
+# Reference images from the web and other products: kept locally, never committed.
+ref/
+# OpenSSL random seed written by signing tools.
+.rnd

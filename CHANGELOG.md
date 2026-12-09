@@ -1,0 +1,99 @@
+# Changelog
+
+All notable changes to Raster2Vec are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+Windows. Mac: untested beta. Mac support below is in place but hasn't been tried on a Mac yet.
+
+### Added
+
+- **moiré studio** preset and **Follow the outline** pattern: stripes that run parallel to a letter's or shape's outline, as filled vector curves. Each letter is its own compound path.
+- Letters and shapes as the source, in every tab: live text, outlined text, groups, filled shapes, or several selected objects together. Live text stays editable on the source layer, and several objects are grouped when you press Generate.
+- Emoji on Mac, from the bundled Twemoji font. Windows keeps using Segoe UI Emoji, and falls back to Twemoji if Segoe is missing.
+- `install.sh` and `uninstall.sh` for Mac.
+- A credit in the panel when Twemoji emoji are used, because art made with them needs one if you publish it (CC BY 4.0).
+- The moiré creative studio look: a band across the top with the M icon, the logo's cyan and magenta on accents, and the M as the panel's icon in Illustrator. Sliders, checkboxes, the progress bar and scrollbars are drawn by the panel, so they show the colours in Illustrator 2024.
+- **Size** and **Spacing** on Spots, Mosaic and Flower of life. Size makes every shape bigger or smaller, Spacing changes only the distance between them, and a note gives the result on your image. They replace Resolution, Columns, Scale and the old Spacing in the panel. Those old values still work in saved presets.
+- Side tabs with icons: one section of controls at a time, with Generate and the preview always in view. **All presets** is now the **Presets** side tab.
+- An About box, from the **i** at the top right, with the logo, version, copyright, website and contact.
+- A free licence for public release, in `LICENSE`: free for any use including commercial work, free to change and share, not for sale. The About box gives a one-line summary and shows the full text, and the installers and the ZXP now ship `LICENSE`.
+- `docs/exchange_listing.md`, a draft Adobe Exchange listing with the privacy statement and the steps to publish, and `docs/uxp_migration.md`, notes on moving to UXP later.
+
+### Changed
+
+- **moiré studio** is the default preset, and comes first in every list. The first time this version opens, the panel starts on it once. Your own presets are kept.
+- moiré is written in lowercase everywhere in the panel, as in the logo.
+- The extension ID is now `studio.moirecreative.raster2vec` (it was `com.r2v.panel`), and the bundle ID `studio.moirecreative.raster2vec.bundle`, before the first public release. Panel settings saved under the old ID start over once; your presets file is kept.
+- The manifest names the bundle "Raster2Vec".
+- The documentation's test image is now `tests/fixtures/caravaggio.jpg`, and `cases_doc.json` uses paths relative to the repository.
+- Mac is described as "Mac: untested beta" in the README and the documentation.
+- The ZXP's signature is now timestamped (`http://timestamp.digicert.com` by default), so it stays valid after the certificate expires. Building needs ZXPSignCmd 4.1.3 or later.
+- The documentation's emoji pictures are redrawn with the bundled Twemoji font (CC BY 4.0, credited in the captions) instead of Windows' Segoe UI Emoji, and the Illustrator window screenshot is gone. The Illustrator tests now use Twemoji for emoji unless `R2V_EMOJI_FONT` says otherwise.
+
+### Removed
+
+- `ref/` (reference pictures, most of them not ours) and the stray `.rnd` file are no longer in the repository. `ref/` stays on disk and is ignored by git.
+
+### Fixed
+
+- File paths on Mac: the panel turned every `/` into `\`, which would have broken all its file access there.
+
+## [1.0.0] - 2026-11-04
+
+The first version, and the base for every later change. Earlier work isn't listed separately.
+
+### Spots
+
+- Halftone patterns where shape size follows the image's brightness.
+- Your own shape, or a built-in one: circle, square, diamond, star, hexagon, triangle or line.
+- Square, alternating and hex layouts, with scale, rotation, offsets and grid angle.
+- Colour from one ink, two inks by tone, the image, or the shape's own colours.
+- CMYK halftone: four screens at traditional print angles.
+- Stipple: random dots whose density follows the image.
+- moiré: a second screen, turned slightly.
+
+### Lines
+
+- Lines that follow your guide paths or a Blend, and get thicker where the image is dark.
+- A prompt to pick a preset when no guides are selected.
+- Presets: straight, waves, concentric, radial, spiral, zig-zag radial, follow the image, and flower of life.
+- moiré and cross-hatching.
+- Line colour from one ink, two inks by tone, or the image.
+- Control over thickness, accuracy, smoothing, line ends and clipping.
+
+### Mosaic
+
+- One variant per grid cell, chosen by brightness, from your shapes, a group, or pictures.
+- Emoji as vector art, read from the Windows Segoe UI Emoji font.
+- Letters and text in any font: letters by brightness, or a paragraph running through the picture.
+- Ramp order by position, stacking or measured darkness, with drag-to-reorder thumbnails.
+- Built-in cells in one ink show tone through their size.
+- Hex, square and brick layouts, with dithering, rotation and jitter.
+
+### Panel
+
+- 31 built-in presets, with miniatures always in view and a gallery of all of them.
+- Your own presets can include guides and shapes, and can be exported and imported as files.
+- Live preview with zoom, calculated in the background so the panel stays responsive.
+- Contrast, brightness, gamma, blur, levels, invert and automatic tonal range.
+- Dark and light themes that follow Illustrator.
+
+### Output
+
+- Symbols or expanded paths, with an Expand result button.
+- RGB and CMYK documents, with process, spot and global swatches.
+- Clip to the image's edge, and an optional background with a margin.
+- The source image can move to a hidden layer, and comes back with Restore source.
+- Regenerate by selecting a result, including after the file is reopened.
+- Warnings and limits for very large jobs.
+
+### Known limits
+
+- The panel's emoji need Windows.
+- Symbols are slow in Illustrator itself: 10,000 took about 2 minutes. Above 3,000 flat symbols, Auto draws paths instead.
+- Saved guides and shapes store path data only: pictures can't be saved, and gradients keep their first colour.
+- The installer is self-signed, with no timestamp.
+
+[Unreleased]: #unreleased
+[1.0.0]: #100---2026-11-04
