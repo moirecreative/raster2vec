@@ -1,3 +1,5 @@
+<a href="https://moirecreative.studio"><img src="docs/images/banner.png" width="100%" alt="moiré creative studio"></a>
+
 # Raster2Vec
 
 An Adobe Illustrator panel that turns a raster image into vector patterns: halftone spots, engraved lines and shape mosaics. For Illustrator 2024 (28.5) and later. Windows. Mac: untested beta.
@@ -13,6 +15,8 @@ Free from [moiré creative studio](https://moirecreative.studio), for any work i
 </table>
 
 For an illustrated tour of what it can do, open [docs/raster2vec.html](docs/raster2vec.html), a single file that works offline. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+
+<img src="docs/images/brand_line.png" width="100%" height="4" alt="">
 
 ## Styles
 
@@ -80,6 +84,8 @@ Shapes on a grid, bigger where the picture is darker.
 </td>
 </tr>
 </table>
+
+<img src="docs/images/brand_line.png" width="100%" height="4" alt="">
 
 ### Lines: engraving
 
@@ -160,6 +166,8 @@ Lines that get thicker where the picture is dark.
 </tr>
 </table>
 
+<img src="docs/images/brand_line.png" width="100%" height="4" alt="">
+
 ### Letters and shapes
 
 <table>
@@ -172,6 +180,8 @@ Lines that get thicker where the picture is dark.
 </td>
 </tr>
 </table>
+
+<img src="docs/images/brand_line.png" width="100%" height="4" alt="">
 
 ### Mosaic: one shape per cell
 
@@ -219,6 +229,8 @@ Each grid cell gets one variant from your ramp, chosen by brightness: your own s
 </td>
 </tr>
 </table>
+
+<img src="docs/images/brand_line.png" width="100%" height="4" alt="">
 
 ## Install (development)
 
@@ -308,6 +320,8 @@ Run `build\build.ps1` to make `build\raster2vec.zxp`. It holds only what the pan
 | `tests/`, `tools/` | Unit tests, renderer, Illustrator tests. Not shipped. |
 | `docs/` | The illustrated document, the README pictures (`docs/images`), the Exchange listing draft and UXP notes. Not shipped. |
 | `ref/` | Reference images. Kept locally and ignored by git, as most aren't ours. |
+
+<img src="docs/images/brand_line.png" width="100%" height="4" alt="">
 
 ## License
 
