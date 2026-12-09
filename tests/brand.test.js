@@ -33,7 +33,7 @@ test('moiré studio comes first, and moiré is never capitalised', () => {
   const settings = read('js/panel/settings.js');
   const firstPreset = /BUILTIN_PRESETS = \{[\s\S]*?'([^']+)': \{ tab:/.exec(settings)[1];
   assert.strictEqual(firstPreset, 'moir\\u00e9 studio');
-  ['index.html', 'js/panel/settings.js', 'js/panel/main.js', 'README.md', 'CHANGELOG.md'].forEach((f) => {
+  ['index.html', 'js/panel/settings.js', 'js/panel/main.js', 'README.md', 'DEVELOPMENT.md', 'CHANGELOG.md'].forEach((f) => {
     assert.ok(!/Moir(é|\\u00e9|e\b)/.test(read(f)), f);
   });
 });

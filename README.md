@@ -2,7 +2,7 @@
 
 # Raster2Vec
 
-<a href="https://github.com/moirecreative/raster2vec/blob/main/CHANGELOG.md"><img src="https://img.shields.io/github/package-json/v/moirecreative/raster2vec?label=version&color=0e7f96&style=flat-square&labelColor=000000" alt="Version"></a> <a href="#install-development"><img src="https://img.shields.io/badge/Illustrator-2024%2B-b72ba6?style=flat-square&labelColor=000000" alt="Adobe Illustrator 2024 and later"></a> <a href="#install-development"><img src="https://img.shields.io/badge/Windows-yes-0e7f96?style=flat-square&labelColor=000000" alt="Windows"></a> <a href="#install-development"><img src="https://img.shields.io/badge/Mac-untested%20beta-b72ba6?style=flat-square&labelColor=000000" alt="Mac: untested beta"></a> <a href="#license"><img src="https://img.shields.io/badge/license-free%20%C2%B7%20not%20for%20sale-0e7f96?style=flat-square&labelColor=000000" alt="Licence: free to use, not for sale"></a> <a href="https://github.com/moirecreative/raster2vec/stargazers"><img src="https://img.shields.io/github/stars/moirecreative/raster2vec?color=b72ba6&style=flat-square&labelColor=000000" alt="GitHub stars"></a> <a href="https://github.com/moirecreative/raster2vec/releases"><img src="https://img.shields.io/github/downloads/moirecreative/raster2vec/total?color=0e7f96&style=flat-square&labelColor=000000" alt="Downloads"></a> <a href="https://github.com/moirecreative/raster2vec/commits/main"><img src="https://img.shields.io/github/last-commit/moirecreative/raster2vec?color=b72ba6&style=flat-square&labelColor=000000" alt="Last commit"></a>
+<a href="https://github.com/moirecreative/raster2vec/blob/main/CHANGELOG.md"><img src="https://img.shields.io/github/package-json/v/moirecreative/raster2vec?label=version&color=0e7f96&style=flat-square&labelColor=000000" alt="Version"></a> <a href="#download-and-install"><img src="https://img.shields.io/badge/Illustrator-2024%2B-b72ba6?style=flat-square&labelColor=000000" alt="Adobe Illustrator 2024 and later"></a> <a href="#download-and-install"><img src="https://img.shields.io/badge/Windows-yes-0e7f96?style=flat-square&labelColor=000000" alt="Windows"></a> <a href="#download-and-install"><img src="https://img.shields.io/badge/Mac-untested%20beta-b72ba6?style=flat-square&labelColor=000000" alt="Mac: untested beta"></a> <a href="#license"><img src="https://img.shields.io/badge/license-free%20%C2%B7%20not%20for%20sale-0e7f96?style=flat-square&labelColor=000000" alt="Licence: free to use, not for sale"></a> <a href="https://github.com/moirecreative/raster2vec/stargazers"><img src="https://img.shields.io/github/stars/moirecreative/raster2vec?color=b72ba6&style=flat-square&labelColor=000000" alt="GitHub stars"></a> <a href="https://github.com/moirecreative/raster2vec/releases"><img src="https://img.shields.io/github/downloads/moirecreative/raster2vec/total?color=0e7f96&style=flat-square&labelColor=000000" alt="Downloads"></a> <a href="https://github.com/moirecreative/raster2vec/commits/main"><img src="https://img.shields.io/github/last-commit/moirecreative/raster2vec?color=b72ba6&style=flat-square&labelColor=000000" alt="Last commit"></a>
 
 An Adobe Illustrator panel that turns a raster image into vector patterns: halftone spots, engraved lines and shape mosaics. For Illustrator 2024 (28.5) and later. Windows. Mac: untested beta.
 
@@ -16,7 +16,17 @@ Free from [moiré creative studio](https://moirecreative.studio), for any work i
 </tr>
 </table>
 
-Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+Changes are recorded in [CHANGELOG.md](CHANGELOG.md). To run it from the source code or build it, see [DEVELOPMENT.md](DEVELOPMENT.md).
+
+<img src=".github/images/brand_line.png" width="100%" height="4" alt="">
+
+## Download and install
+
+1. Download **`raster2vec.zxp`** from the [latest release](https://github.com/moirecreative/raster2vec/releases/latest).
+2. Install it with a free ZXP installer app, such as [ZXP Installer](https://aescripts.com/learn/zxp-installer/) by aescripts or [Extension Manager](https://install.anastasiy.com/) by Anastasiy: open the app and drop the file on it.
+3. Quit Illustrator completely, open it again, and choose **Window > Extensions > Raster2Vec**.
+
+Needs Illustrator 2024 (28.5) or later, on Windows. Mac: untested beta. To remove it, use the same installer app.
 
 <img src=".github/images/brand_line.png" width="100%" height="4" alt="">
 
@@ -234,20 +244,6 @@ Each grid cell gets one variant from your ramp, chosen by brightness: your own s
 
 <img src=".github/images/brand_line.png" width="100%" height="4" alt="">
 
-## Install (development)
-
-1. Run `install.bat`. It copies the panel to `%APPDATA%\Adobe\CEP\extensions\raster2vec` and turns on PlayerDebugMode, which unsigned panels need.
-2. Quit Illustrator completely, then open it again.
-3. Open the panel from **Window > Extensions > Raster2Vec**.
-
-`uninstall.bat` removes it.
-
-Mac: untested beta. On a Mac, open Terminal in this folder and run the command below, then follow steps 2 and 3. It copies the panel to `~/Library/Application Support/Adobe/CEP/extensions/raster2vec` and turns on PlayerDebugMode. `sh uninstall.sh` removes it.
-
-```bash
-sh install.sh
-```
-
 ## Using it
 
 Select a placed or embedded image, or letters or shapes, then press **Generate**. Without an image, the letters or shapes are the source: live text, outlined text, a group, a filled shape, or several objects together. What else you select depends on the tab:
@@ -268,60 +264,9 @@ Select a placed or embedded image, or letters or shapes, then press **Generate**
 - **Source image:** by default the image moves to a hidden, locked **R2V Source** layer. **Restore source** puts it back. To keep it visible, change **Source image** under Output.
 - **Undo:** Ctrl+Z removes one result in a single step. The exception is a symbol job above 3,000 objects, which is drawn in chunks and takes several steps. Generating with **Replace the previous result** on also replaces that result.
 - **Size limits:** you get a warning above 30,000 paths or 5,000 symbols. Above 150,000 paths or 30,000 symbols the panel asks you to lower the resolution or raise the limits. Illustrator takes about 5 ms per symbol and slows as they add up (10,000 took about 2 minutes), so on **Auto** a job over 3,000 symbols using plain flat art is drawn as paths, which is far faster.
-- **Looks to try:**
-  - **Spots:** **CMYK halftone** (four screens at print angles), **Stipple** (random dots), **moiré dots**.
-  - **Lines:** **Flower of life** (a honeycomb of gold star petals on a dark background, each petal thickening where the image is bright), **moiré lines**, **Cross-hatch** (a second direction only in the darks), **Follow the image** (lines that follow its shapes, no guides needed).
-  - **Mosaic:** set **Ramp order** to **By darkness (measured)** to have your shapes sorted for you. Pictures can't be measured, so they keep their position order.
 - **Output options:** **Clip to the image's edge** masks the result, and **Add a background** puts a colour behind it.
 
 The panel adds a small `r2vid:` tag to the note of the image and shapes it uses (Window > Attributes). It's how a result finds them again after the file is reopened, and any note you wrote is kept.
-
-## Development
-
-No build step, and no dependencies at runtime. Node is only needed for tests.
-
-```bash
-npm test
-```
-
-```bash
-node tools/render.js tests/fixtures/face.png spots > out.svg
-```
-
-To test the panel layout in a browser, serve the repository root and open `index.html`. `tools/devhost.js` then stands in for Illustrator (`?art=none|guides|ramp`, `?theme=light`, `?doc=CMYK`).
-
-To test against the real Illustrator through COM, close all documents and run these. They refuse to start if a document is open, and close only the documents they create.
-
-```powershell
-pwsh tools/e2e/run.ps1
-```
-
-```powershell
-pwsh tools/e2e/flow.ps1
-```
-
-The first one needs test images at `%TEMP%\r2v_fixture.png`, `r2v_mona.png` and `r2v_raph.png`, and writes pictures of each result to `%TEMP%\r2v_e2e`. Add `-CaseFile cases_doc.json` to draw the pictures in this README from `tests\fixtures\caravaggio.jpg` (Caravaggio's *Saint Catherine of Alexandria*, public domain).
-
-`tools/e2e/shapes.ps1` tests letters and shapes as the source, from generating through restoring. `tools/e2e/harden.ps1` runs the edge cases (odd images, locked layers, inks, fonts), and `revert.ps1` and `revert2.ps1` cover generating again after a revert. The hardening run needs Pillow, to make its test images.
-
-With the panel open, Chrome DevTools connects at `http://localhost:8088`.
-
-## Release
-
-Run `build\build.ps1` to make `build\raster2vec.zxp`. It holds only what the panel needs (`assets`, `css`, `CSXS`, `fonts`, `icons`, `js`, `jsx`, `index.html` and `LICENSE`), not `.debug`, `tests`, `tools`, `docs` or `ref`. It needs Adobe's `ZXPSignCmd.exe` 4.1.3 or later in `build\tools` (from [Adobe-CEP/CEP-Resources](https://github.com/Adobe-CEP/CEP-Resources/tree/master/ZXPSignCMD/4.1.3/x64); 4.1.103 crashes when timestamping, and `build\tools` isn't in git). It timestamps the signature with `http://timestamp.digicert.com`, so the package keeps working after the certificate expires; set `TSA` to use another server, or `TSA=none` to skip it. It creates a self-signed certificate in `build\cert` the first time. Keep that folder, as updates should use the same certificate. For a company certificate, set `CERT` and `CERTPASS` and run `build\zxp.bat`.
-
-## Layout
-
-| Path | Contents |
-|---|---|
-| `jsx/host.jsx` | Everything that talks to Illustrator (ExtendScript) |
-| `js/engine/` | Image processing and geometry. No Illustrator or browser dependency. |
-| `js/panel/` | The panel: settings, preview, Generate flow |
-| `assets/` | The studio's logo and M icon, used by the panel's band and About box |
-| `fonts/` | The bundled emoji font and its licence |
-| `tests/`, `tools/` | Unit tests, renderer, Illustrator tests. Not shipped. |
-| `.github/images/` | The pictures in this README. Not shipped. |
-| `ref/` | Reference images. Kept locally and ignored by git, as most aren't ours. |
 
 <img src=".github/images/brand_line.png" width="100%" height="4" alt="">
 
