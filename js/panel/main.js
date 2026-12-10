@@ -257,7 +257,10 @@
       state.fonts = r.fonts.slice().sort(function (a, b) { return (a.family + a.style).localeCompare(b.family + b.style); });
       state.fontsLoading = false;
       rebuild();
-    }, function () { state.fontsLoading = false; });
+    }, function (e) {
+      state.fontsLoading = false;
+      status('The font list could not be read from Illustrator, so only the current font is offered. ' + errorText(e), true);
+    });
   }
 
   /* ---- art saved with presets ---- */
@@ -348,17 +351,31 @@
   /* ---- preset files ---- */
 
   function writePresetFile() {
-    try { host.writeText(host.presetsPath(), JSON.stringify({ version: 1, presets: state.userPresets })); } catch (_) {}
     ST.save(state);
+    // a presets file that couldn't be read is left alone, so saving here can't wipe it
+    if (state.presetFileBroken) { status('Presets are kept for this session only: the presets file at ' + host.presetsPath() + ' could not be read. Fix or delete that file, then reopen the panel.', true); return; }
+    try { host.writeText(host.presetsPath(), JSON.stringify({ version: 1, presets: state.userPresets })); }
+    catch (e) { status('Presets are kept for this session only, as the presets file could not be saved. ' + errorText(e), true); }
   }
 
   function readPresetFile() {
+    var text;
+    try { text = host.readText(host.presetsPath()); }
+    catch (e) {
+      if (/\(error 3\)/.test(errorText(e))) return;   // no file yet: nothing saved so far
+      state.presetFileBroken = true;
+      status('Your saved presets could not be loaded. ' + errorText(e), true);
+      return;
+    }
     try {
-      var data = JSON.parse(host.readText(host.presetsPath()));
+      var data = JSON.parse(text);
       if (data && data.presets) {
         for (var k in data.presets) state.userPresets[k] = data.presets[k];
       }
-    } catch (_) {}   // no file yet
+    } catch (_) {
+      state.presetFileBroken = true;
+      status('Your saved presets could not be loaded: the presets file at ' + host.presetsPath() + ' is damaged. Fix or delete it, then reopen the panel.', true);
+    }
   }
 
   function exportPresets() {
@@ -605,6 +622,8 @@
     var uuids = i.art.map(function (a) { return a.uuid; }), key = state.tab + '|' + uuids.join(',');
     if (state.art.key === key) return Promise.resolve(state.art.items);
     return host.call('r2v_readArt', JSON.stringify(uuids), JSON.stringify({ module: state.tab })).then(function (r) {
+      if (r.missing && !r.items.length) throw new host.HostError('ART_GONE', 'The selected ' + (state.tab === 'lines' ? 'guides were' : 'shapes were') + ' deleted. Select them again.');
+      if (r.missing) status(r.missing + (r.missing === 1 ? ' selected object was' : ' selected objects were') + ' deleted and left out.');
       state.art = { key: key, items: r.items };
       if (state.tab === 'mosaic') renderRamp();
       return r.items;
@@ -829,7 +848,7 @@
         drawPreview();
         showPreviewInfo(g);
       });
-    });
+    }).catch(function (e) { status(errorText(e), true); });
   }
 
   /* ---- ramp ---- */
@@ -906,7 +925,7 @@
   function generate() {
     if (state.busy) { state.cancel = true; status('Cancelling…'); return; }
     var i = state.info;
-    if (!i) return;
+    if (!i) { status((state.infoError && state.infoError.message) || 'Select an image, letters or shapes first.', true); return; }
     state.cancel = false;
     setBusy(true);
     var t0 = Date.now(), tDraw = 0, geometry, items;
@@ -1082,7 +1101,7 @@
     $('refresh').addEventListener('click', function () {
       acquire.clear();
       state.art = { key: '', items: [] };
-      if (!state.info) return;
+      if (!state.info) { status('Select an image, letters or shapes first.', true); return; }
       status('Reading image…');
       acquire.acquire(state.info.image, acquire.neededPx(state.tab, state.settings)).then(function () {
         status('');
@@ -1090,11 +1109,13 @@
       }, function (e) { status(errorText(e), true); });
     });
     $('expand').addEventListener('click', function () {
+      if (!state.info || !state.info.resultUuid) { status('Select a Raster2Vec result first.', true); return; }
       host.call('r2v_expandResult', state.info.resultUuid).then(function (r) {
         status(r.expanded ? 'Expanded ' + r.expanded.toLocaleString('en-US') + ' symbols.' : 'This result has no symbols to expand.');
       }, function (e) { status(errorText(e), true); });
     });
     $('restore').addEventListener('click', function () {
+      if (!state.info || !state.info.resultUuid) { status('Select a Raster2Vec result first.', true); return; }
       host.call('r2v_restoreSource', state.info.resultUuid).then(function () {
         status('Source image restored.');
         state.sig = '';
@@ -1102,9 +1123,10 @@
       }, function (e) { status(errorText(e), true); });
     });
     $('capture').addEventListener('click', function () {
-      if (!state.info) return;
+      if (!state.info || !state.info.art.length) { status('Select the shapes for your ramp first.', true); return; }
       var uuids = state.info.art.map(function (a) { return a.uuid; });
       host.call('r2v_readArt', JSON.stringify(uuids), JSON.stringify({ module: 'mosaic' })).then(function (r) {
+        if (!r.items.length) { status('Nothing was captured: the selected shapes were deleted. Select them again.', true); return; }
         state.ramp = r.items;
         state.settings.m_src = 'captured';
         state.settings.m_perm = [];
@@ -1127,7 +1149,7 @@
     $('presetImport').addEventListener('click', importPresets);
     $('savedPlace').addEventListener('click', function () {
       var items = savedArtItems();
-      if (!items) return;
+      if (!items) { status('Select an image, letters or shapes first: the saved ' + (state.tab === 'lines' ? 'guides are' : 'shapes are') + ' placed over it.', true); return; }
       host.call('r2v_placeArt', JSON.stringify(items)).then(function () {
         state.settings[ART_KEY[state.tab]] = '';
         ST.save(state);
@@ -1159,7 +1181,7 @@
     });
     function savePreset() {
       var name = $('presetName').value.trim();
-      if (!name) return;
+      if (!name) { status('Type a name for the preset first.', true); $('presetName').focus(); return; }
       var tab = state.tab, values = {}, previous = savedEntry();
       tabKeys(tab).forEach(function (k) { values[k] = state.settings[k]; });
       // guides or shapes selected right now go into the preset, so it can stand on its own

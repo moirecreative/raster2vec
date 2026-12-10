@@ -12,7 +12,7 @@ Download or clone this repository, then:
 
 `uninstall.bat` removes it.
 
-Mac: untested beta. On a Mac, open Terminal in this folder and run the command below, then follow steps 2 and 3. It copies the panel to `~/Library/Application Support/Adobe/CEP/extensions/raster2vec` and turns on PlayerDebugMode. `sh uninstall.sh` removes it.
+Mac isn't supported yet. To try it on a Mac anyway, open Terminal in this folder and run the command below, then follow steps 2 and 3. It copies the panel to `~/Library/Application Support/Adobe/CEP/extensions/raster2vec` and turns on PlayerDebugMode. `sh uninstall.sh` removes it.
 
 ```bash
 sh install.sh

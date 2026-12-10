@@ -4,10 +4,12 @@ All notable changes to Raster2Vec are recorded here. The format follows [Keep a 
 
 ## [Unreleased]
 
-Windows. Mac: untested beta. Mac support below is in place but hasn't been tried on a Mac yet.
+Supported on Windows. Mac support below is in place but untested, so Mac isn't listed as supported yet.
 
 ### Added
 
+- The About box says which Illustrator versions and platform the panel is for.
+- Screenshots and a reviewer note with test steps for the Exchange listing, kept outside the public repository.
 - **moiré studio** preset and **Follow the outline** pattern: stripes that run parallel to a letter's or shape's outline, as filled vector curves. Each letter is its own compound path.
 - Letters and shapes as the source, in every tab: live text, outlined text, groups, filled shapes, or several selected objects together. Live text stays editable on the source layer, and several objects are grouped when you press Generate.
 - Emoji on Mac, from the bundled Twemoji font. Windows keeps using Segoe UI Emoji, and falls back to Twemoji if Segoe is missing.
@@ -29,7 +31,7 @@ Windows. Mac: untested beta. Mac support below is in place but hasn't been tried
 - The extension ID is now `studio.moirecreative.raster2vec` (it was `com.r2v.panel`), and the bundle ID `studio.moirecreative.raster2vec.bundle`, before the first public release. Panel settings saved under the old ID start over once; your presets file is kept.
 - The manifest names the bundle "Raster2Vec".
 - The documentation's test image is now `tests/fixtures/caravaggio.jpg`, and `cases_doc.json` uses paths relative to the repository.
-- Mac is described as "Mac: untested beta" in the README and the documentation.
+- Windows is the only supported platform listed in the README, the documentation, the About box and the Exchange listing draft, until Mac is tested.
 - The ZXP's signature is now timestamped (`http://timestamp.digicert.com` by default), so it stays valid after the certificate expires. Building needs ZXPSignCmd 4.1.3 or later.
 - The documentation's emoji pictures are redrawn with the bundled Twemoji font (CC BY 4.0, credited in the captions) instead of Windows' Segoe UI Emoji, and the Illustrator window screenshot is gone. The Illustrator tests now use Twemoji for emoji unless `R2V_EMOJI_FONT` says otherwise.
 
@@ -39,6 +41,9 @@ Windows. Mac: untested beta. Mac support below is in place but hasn't been tried
 
 ### Fixed
 
+- Actions that used to do nothing now say why: saving presets when the presets file can't be written (and a damaged presets file is no longer overwritten), a font list Illustrator can't give, a preset with no name, placing saved guides or shapes with nothing selected, shapes deleted between selecting and generating, and the preview of a choice in the "Ask me" card.
+- Spots with **Shape: Selected shape** and no usable shape now say that circles were drawn instead.
+- "Too many objects selected" now gives the number and the limit (2,000), and what to do.
 - File paths on Mac: the panel turned every `/` into `\`, which would have broken all its file access there.
 
 ## [1.0.0] - 2026-11-04

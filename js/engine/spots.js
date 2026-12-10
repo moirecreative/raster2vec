@@ -194,6 +194,12 @@
     var useArt = shapeName === 'art' && !!artItem;
     var norm = useArt ? normaliseArt(artItem) : null;
     if (useArt && !norm) useArt = false;
+    // Shape is "Selected shape" but there is none to use: say so, rather than quietly drawing circles
+    if (shapeName === 'art' && !useArt) {
+      warnings.push(artItem
+        ? 'The selected shape has no outline to repeat, so circles were used.'
+        : 'Circles were used, as no shape to repeat is selected. Select one too, or pick a Shape.');
+    }
 
     var cm = s.s_cm || 'art';
     if (cm === 'art' && !useArt) cm = 'ink';

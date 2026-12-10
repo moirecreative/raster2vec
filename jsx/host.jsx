@@ -729,7 +729,7 @@ function r2v_analyzeSelection(){
     };
     if (sel && sel.typename === 'TextRange') return _err('NO_IMAGE', 'Text is being edited. Select it with the Selection tool (V) instead.');
     if (!sel || !sel.length) return _err('NO_IMAGE', 'Select an image, letters or shapes first.');
-    if (sel.length > 2000) return _err('TOO_MANY', 'Too many objects selected.');
+    if (sel.length > 2000) return _err('TOO_MANY', 'Too many objects are selected (' + sel.length + '; the most is 2,000). Select fewer, or group your shapes first.');
 
     if (sel.length === 1 && sel[0].typename === 'GroupItem'){
       var last = $.global.R2V_LAST_RESULT, stamp = doc.name + '|' + sel[0].uuid + '|' + sel[0].note;

@@ -371,3 +371,13 @@ test('spots in solid black close up, whatever the shape', () => {
   assert.ok(Math.abs(inkShare('square', 1) - 1) < 0.02);
   assert.ok(inkShare('star', 0.3) > 0.5, 'a star must grow beyond its cell');
 });
+
+test('spots say so when "Selected shape" has no shape and circles are drawn instead', () => {
+  const none = engine.generate(img, null, { module: 'spots', s_res: 8, s_shape: 'art', s_cm: 'ink' });
+  assert.ok(none.paths.length > 0);
+  assert.ok(none.warnings.some(w => /Circles were used/.test(w)), JSON.stringify(none.warnings));
+  const empty = engine.generate(img, [{ uuid: 'x', z: 0, paths: [] }], { module: 'spots', s_res: 8, s_shape: 'art', s_cm: 'ink' });
+  assert.ok(empty.warnings.some(w => /no outline to repeat/.test(w)), JSON.stringify(empty.warnings));
+  const builtin = engine.generate(img, null, { module: 'spots', s_res: 8, s_shape: 'circle', s_cm: 'ink' });
+  assert.ok(!builtin.warnings.some(w => /Circles were used/.test(w)));
+});

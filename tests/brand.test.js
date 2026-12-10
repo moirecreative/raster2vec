@@ -67,3 +67,15 @@ test('ref/ is not part of the repository, and the doc cases use the fixture', ()
     assert.ok(fs.existsSync(path.join(root, c.image)), c.image);
   });
 });
+
+test('panel actions report failures instead of doing nothing', () => {
+  const main = read('js/panel/main.js');
+  // the only empty catches left are optional extras: thumbnails, the theme hook and the emoji font search
+  assert.ok(!/writeText\([^;]*\);\s*\}\s*catch \(_\) \{\}/.test(main), 'saving presets must report a failure');
+  for (const guard of ['if (!i) return;', 'if (!items) return;', 'if (!name) return;', 'if (!state.info) return;']) {
+    assert.ok(!main.includes(guard), 'silent guard left: ' + guard);
+  }
+  assert.ok(/listFonts'\)\.then\([\s\S]{0,400}status\(/.test(main), 'a failed font list must be reported');
+  assert.ok(/r\.missing && !r\.items\.length/.test(main), 'deleted shapes must be reported');
+  assert.ok(read('jsx/host.jsx').includes('the most is 2,000'));
+});
