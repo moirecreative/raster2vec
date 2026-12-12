@@ -8,8 +8,8 @@
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>
-      <!-- Illustrator 2024 (28.x) first, loads on 29.x/30.x too (RequiredRuntime is a minimum). -->
-      <Host Name="ILST" Version="[28.0,99.9]"/>
+      <!-- Illustrator 2024 (28.x) to 2027 (31.x). Adobe Exchange rejects a max above the newest Illustrator it knows, so raise it for new releases. -->
+      <Host Name="ILST" Version="[28.0,31.9]"/>
     </HostList>
     <LocaleList><Locale Code="All"/></LocaleList>
     <RequiredRuntimeList>

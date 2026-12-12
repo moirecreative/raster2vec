@@ -32,6 +32,7 @@ Supported on Windows. Mac support below is in place but untested, so Mac isn't l
 - The manifest names the bundle "Raster2Vec".
 - The documentation's test image is now `tests/fixtures/caravaggio.jpg`, and `cases_doc.json` uses paths relative to the repository.
 - Windows is the only supported platform listed in the README, the documentation, the About box and the Exchange listing draft, until Mac is tested.
+- The manifest's Illustrator range is `[28.0,31.9]` (it was `[28.0,99.9]`): Adobe Exchange refuses a maximum above the newest Illustrator it knows. Raise it when Illustrator 32 ships.
 - The ZXP's signature is now timestamped (`http://timestamp.digicert.com` by default), so it stays valid after the certificate expires. Building needs ZXPSignCmd 4.1.3 or later.
 - The documentation's emoji pictures are redrawn with the bundled Twemoji font (CC BY 4.0, credited in the captions) instead of Windows' Segoe UI Emoji, and the Illustrator window screenshot is gone. The Illustrator tests now use Twemoji for emoji unless `R2V_EMOJI_FONT` says otherwise.
 
